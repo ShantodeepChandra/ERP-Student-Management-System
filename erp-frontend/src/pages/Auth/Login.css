@@ -1,0 +1,217 @@
+/* Login.css — full replacement
+   - Keeps your JS/animation untouched
+   - Ensures background image covers entire viewport (no top/left borders)
+   - Ensures login card is fully visible and won't be cut off
+*/
+
+/* ---------- reset & base ---------- */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  /* keep body background neutral fallback (image is applied to .login-fullscreen) */
+  background: transparent;
+}
+
+/* ---------- fullscreen background container ----------
+   Use fixed positioning + cover so the background image always fills
+   the viewport (avoids 100vw/100vh layout issues that create "borders")
+*/
+.login-fullscreen {
+  position: fixed;        /* fix to viewport (no gaps from parent) */
+  inset: 0;               /* top:0; right:0; bottom:0; left:0; */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* inline style from your JS sets background-image: url(...) already.
+     We force the best sizing/positioning rules here: */
+  background-size: cover;        /* fill area and crop as needed */
+  background-position: center;   /* center the subject */
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;              /* avoid page scroll from the background container */
+  z-index: 1;
+}
+
+/* overlay container (transparent) — centers text + card on top of the image */
+.login-overlay {
+  position: relative;
+  z-index: 20;               /* above the background */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  padding: 22px;             /* safe breathing room on small devices */
+  pointer-events: auto;      /* allow clicks */
+}
+
+/* ---------- typing text (unchanged behaviour) ---------- */
+.typing-text {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  min-height: 56px;         /* keeps layout stable while typing */
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  z-index: 22;
+}
+
+/* ---------- login card (glassmorphic, sits on the image) ---------- */
+/* card is limited in height so it won't get cut off; it scrolls inside if viewport small */
+.login-card {
+  position: relative;
+  z-index: 30;                          /* above overlay text */
+  width: 360px;
+  max-width: calc(100% - 48px);         /* small-screen safety */
+  padding: 34px 36px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.10);  /* translucent glass look without heavy dim */
+  border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  /* ensure card is entirely visible on smaller viewports:
+     limit height relative to viewport and allow internal scroll */
+  max-height: 84vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* hide internal scrollbar visually but allow scrolling */
+.login-card::-webkit-scrollbar { width: 6px; height: 6px; }
+.login-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 6px; }
+
+/* subtle lift on hover (desktop) */
+.login-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 70px rgba(0,0,0,0.55);
+}
+
+/* ---------- card title ---------- */
+.form-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: 0 0 18px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.45);
+}
+
+/* ---------- inputs ---------- */
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.95);
+  font-size: 15px;
+  z-index: 35;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 12px 12px 42px; /* left padding for the icon */
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 0.22s, background 0.22s, border-color 0.22s;
+  box-sizing: border-box;
+}
+
+.input-group input::placeholder {
+  color: rgba(255,255,255,0.78);
+}
+
+.input-group input:focus {
+  border-color: #00c6ff;
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 8px 22px rgba(0,198,255,0.12);
+}
+
+/* ---------- button ---------- */
+.btn-login {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-login:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,198,255,0.28);
+}
+
+.btn-login:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- footer ---------- */
+.auth-footer {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+}
+
+.auth-footer .link {
+  background: none;
+  border: none;
+  color: #aef0ff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-footer .link:hover {
+  color: #d9fbff;
+  text-decoration: underline;
+}
+
+/* ---------- small-screen adjustments ---------- */
+@media (max-width: 720px) {
+  .typing-text { font-size: 1.45rem; white-space: normal; }
+  .login-card { width: calc(100% - 40px); padding: 22px; max-height: 78vh; }
+  .input-group input { padding-left: 40px; }
+}
+
+/* ---------- final safety: if something still shows gaps, force body fill ----------
+   (shouldn't be necessary with the fixed container, but safe)
+*/
+body, #root {
+  min-height: 100vh;
+  min-width: 100%;
+}

@@ -1,0 +1,26 @@
+/* src/index.css - minimal global reset (safe for per-page styles) */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Keep html/body flexible and allow vertical scrolling.
+   Do NOT force height:100% or overflow:hidden here. */
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden; /* no horizontal scroll */
+  overflow-y: auto;   /* vertical scroll allowed */
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: transparent; /* each page manages its own bg */
+  color: #fff;
+}
+
+/* Keep anchor and button defaults safe */
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }

@@ -1,0 +1,183 @@
+/* Reset everything so no white gaps remain */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  background: none;
+  overflow: hidden; /* removes unwanted scrollbars */
+}
+
+/* Fullscreen background */
+.auth-fullscreen {
+  position: fixed; /* lock to entire screen */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  width: 100vw;
+  background-size: cover;       /* maintain aspect ratio, cover full screen */
+  background-position: center center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay wrapper */
+.auth-overlay {
+  position: relative;
+  background: transparent; /* no dimming – image stays visible */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+/* Typing effect text */
+.typing-text {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  min-height: 56px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.typing-text .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 6px;
+  background: #fff;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Glassmorphic Form Card */
+.auth-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-radius: 16px;
+  padding: 35px 40px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+}
+
+/* Form title */
+.form-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0px 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Inputs and selects */
+.auth-card input,
+.auth-card select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  outline: none;
+  transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
+}
+
+.auth-card input::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+  border-color: #00c6ff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 20px rgba(0, 198, 255, 0.12);
+}
+
+/* Button */
+.btn-auth {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  padding: 12px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-auth:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 198, 255, 0.28);
+}
+
+.btn-auth:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.auth-footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: #eee;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-footer .link {
+  background: none;
+  border: none;
+  color: #aef0ff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-footer .link:hover {
+  text-decoration: underline;
+  color: #d9fbff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .typing-text {
+    font-size: 1.4rem;
+  }
+  .auth-card {
+    width: 92%;
+    padding: 22px;
+  }
+}
